@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>Active Browser</h1>
+  <div class="lede">{{ .Content }}</div>
+</section>
+<section aria-labelledby="recent">
+  <h2 id="recent">新着記事</h2>
+  {{ $posts := where site.RegularPages "Section" "posts" }}
+  {{ range first 10 $posts.ByDate.Reverse }}
+    <article class="entry">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006年1月2日" }}</time>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <div class="summary">{{ .Summary }}</div>
+      <a class="more" href="{{ .RelPermalink }}">続きを読む</a>
+    </article>
+  {{ else }}
+    <p class="muted">記事は準備中です。</p>
+  {{ end }}
+  {{ if gt (len $posts) 10 }}<p><a href="{{ "posts/" | relURL }}">すべての記事</a></p>{{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,25 @@
+name: Hugo build check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build site in Docker
+        run: |
+          docker run --rm --network none -v "$GITHUB_WORKSPACE:/src" -w /src --entrypoint hugo ghcr.io/gohugoio/hugo:v0.154.5 --minify --panicOnWarning
+      - name: Check required pages
+        run: |
+          test -s public/index.html
+          test -s public/posts/index.html
+          test -s public/about/index.html
+          test -s public/index.xml
+          test -s public/css/site.css
+          grep -q 'Active Browser' public/index.html
