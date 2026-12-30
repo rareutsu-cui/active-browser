@@ -79,3 +79,16 @@ blockquote{border-left:3px solid var(--accent);margin-inline:0;padding:0 16px;co
 .skip:focus{top:12px}
 @media(max-width:700px){.wrap{padding-inline:18px}.header-inner{padding-block:12px;gap:6px}nav{gap:16px}main{padding-top:24px}.intro{min-height:0;gap:12px;flex-direction:column;align-items:stretch;margin-bottom:32px}.hero-art{height:165px;min-width:0;width:220px;max-width:100%;flex:auto;align-self:flex-end}.window{height:85%}.window-front{bottom:0}.window-back{top:0}.window-body{padding:8px 12px}.window-mark{font-size:1.9rem}.mini-grid{margin-top:5px}.mini-grid i{height:12px}.window-body b{margin:6px 0}}
 @media(max-width:380px){.wrap{padding-inline:14px}.intro{padding:22px}.hero-kicker{font-size:.64rem}.brand{font-size:1.1rem}.section-heading h2{font-size:1.2rem}}
+
+/* Accessible, zero-origin benchmark charts; no script or external assets. */
+.bar-chart{margin:1.4em 0;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.bar-chart figcaption{font-size:1rem;font-weight:700;line-height:1.55;color:var(--text);margin-bottom:12px}
+.chart-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;font-variant-numeric:tabular-nums;margin:0 0 6px}
+.chart-rows{list-style:none;margin:0;padding:0}
+.chart-row{margin:0 0 13px}
+.chart-row:last-child{margin-bottom:0}
+.chart-label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:.85rem;margin-bottom:5px}
+.chart-label strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart-track{height:16px;background:var(--bg);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.chart-fill{height:100%;background:var(--accent)}
+@media(max-width:480px){.bar-chart{padding:14px}.chart-label{font-size:.8rem}}

@@ -1,0 +1,19 @@
+{{- $title := .Get "title" -}}
+{{- $unit := .Get "unit" -}}
+{{- $max := float (.Get "max") -}}
+{{- $rows := .Inner | transform.Unmarshal -}}
+<figure class="bar-chart">
+  <figcaption>{{ $title }}</figcaption>
+  <div class="chart-axis" aria-hidden="true"><span>0</span><span>{{ .Get "max" }} {{ $unit }}</span></div>
+  <ul class="chart-rows">
+    {{ range $rows }}
+      {{ $value := float .value }}
+      {{ if or (lt $value 0.0) (gt $value $max) (le $max 0.0) }}{{ errorf "bar-chart: value %v outside 0–%v" $value $max }}{{ end }}
+      {{ $width := div (mul $value 100.0) $max }}
+      <li class="chart-row">
+        <div class="chart-label"><span>{{ .label }}</span><strong>{{ .value }} {{ $unit }}</strong></div>
+        <div class="chart-track" aria-hidden="true"><div class="chart-fill" style="{{ printf "width: %.3f%%" $width | safeCSS }}"></div></div>
+      </li>
+    {{ end }}
+  </ul>
+</figure>

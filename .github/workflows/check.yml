@@ -23,3 +23,12 @@ jobs:
           test -s public/index.xml
           test -s public/css/site.css
           grep -q 'Active Browser' public/index.html
+      - name: Build draft preview and verify benchmark charts
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo-cache -v "$GITHUB_WORKSPACE:/src" -w /src --entrypoint hugo ghcr.io/gohugoio/hugo:v0.154.5 --buildDrafts --panicOnWarning --destination /src/preview-check
+          article=preview-check/posts/2026-12-30-browser-research-start/index.html
+          test -s "$article"
+          grep -q '289.5 MiB' "$article"
+          grep -q 'width: 96.500%' "$article"
+          grep -q 'width: 59.167%' "$article"
+          grep -q 'Chrome＋AI-Browser関連' "$article"

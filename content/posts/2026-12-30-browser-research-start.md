@@ -66,6 +66,40 @@ OBSOSは `docker stats --no-stream`、その他は `ps -C ... -o pid,comm,%cpu,%
 
 それでもOBSOSの001.6と001.7で、メモリ測定値に112MiBの差があったことは興味深い。今後も同じ条件で再測定していきたい。
 
+### 測定値をグラフで見る
+
+集計対象が異なるため、以下は測定方法ごとに分けて表示する。棒はゼロを起点とし、各グラフ内で共通の目盛りを使用している。
+
+{{< bar-chart title="OBSOS — コンテナのメモリ使用量" unit="MiB" max="300" >}}
+[
+  {"label":"001.6","value":"289.5"},
+  {"label":"001.7","value":"177.5"}
+]
+{{< /bar-chart >}}
+
+{{< bar-chart title="OBSOS — DockerのCPU使用率" unit="%" max="2" >}}
+[
+  {"label":"001.6","value":"1.76"},
+  {"label":"001.7","value":"1.28"}
+]
+{{< /bar-chart >}}
+
+{{< bar-chart title="Linuxネイティブ版 — 単一プロセスのRSS" unit="MiB" max="250" >}}
+[
+  {"label":"Servo 0.9.0","value":"206.8"},
+  {"label":"Assemblium 0.10.1","value":"147.1"}
+]
+{{< /bar-chart >}}
+
+{{< bar-chart title="Chrome＋AI-Browser関連 — RSS合計" unit="MiB" max="2500" >}}
+[
+  {"label":"初回（42プロセス）","value":"2232.7"},
+  {"label":"再測定（42プロセス）","value":"1816.0"}
+]
+{{< /bar-chart >}}
+
+数値は個々の観測結果であり、試験ページや稼働時間を統一した対照実験ではない。特にChrome＋AI-Browser関連には共有メモリの重複が含まれうる。
+
 ## AI常駐環境は別の視点を必要とする
 
 NeXT Monitorを使った別の観測では、同じAI-Browser上でMuseを待機させていると思われる状態では3.0%、利用中には38.5%や57%、最大で155%を記録した。1論理CPUを100%とする表示で、155%は全4論理CPUに対して約38.75%に相当する。これらは瞬間的な観測値であり、同じ条件を再現した測定ではない。
