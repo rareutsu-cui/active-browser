@@ -32,3 +32,7 @@ jobs:
           grep -q 'width: 96.500%' "$article"
           grep -q 'width: 59.167%' "$article"
           grep -q 'Chrome＋AI-Browser関連' "$article"
+          history=preview-check/posts/2026-12-30-obsos-ja-version-history/index.html
+          test -s "$history"
+          grep -q '114.06 %' "$history"
+          grep -q 'width: 95.050%' "$history"

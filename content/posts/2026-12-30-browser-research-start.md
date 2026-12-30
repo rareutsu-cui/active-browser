@@ -114,6 +114,10 @@ Active Browserは、特定の開発プロジェクトに従属するものでは
 
 ブラウザの開発、実機検証、そして省資源化。これらをつなぐ場所として、Active Browserを始めることにした。
 
+## 関連記事
+
+- [OBSOS日本語版 001〜001.8 版ごとの記録](/posts/2026-12-30-obsos-ja-version-history/)
+
 ## 参照資料
 
 - [Servo 0.9.0の公式リリース記事](https://servo.org/blog/2026/12/11/servo-0.9.0-release/)
