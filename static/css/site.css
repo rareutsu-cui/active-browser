@@ -60,7 +60,10 @@ time,.muted{color:var(--muted);font-size:.85rem}
 .empty p{margin:0 0 6px}
 .article{max-width:780px;margin-inline:auto}
 .article-header{padding-bottom:22px;border-bottom:2px solid var(--text)}
-.article-header h1{margin:.35em 0 .55em}
+.article-header h1{margin:.35em 0 .55em;font-size:clamp(1.65rem,3.8vw,2.25rem);line-height:1.42;text-wrap:balance}
+.article-dates{display:flex;gap:14px;flex-wrap:wrap}
+.prose figure:not(.bar-chart){margin:1.5em 0}
+.prose figure:not(.bar-chart) figcaption{color:var(--muted);font-size:.85rem;margin-top:6px;line-height:1.6}
 .prose{padding-top:16px;line-height:1.95}
 .prose img{max-width:100%;height:auto;border-radius:5px}
 .prose pre{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;overflow:auto;line-height:1.5}
