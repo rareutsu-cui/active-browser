@@ -36,7 +36,18 @@ bash scripts/build.sh
 4. プロジェクト名を `active-browser` として、ZIPまたは展開した成果物をアップロードする。
 5. 発行されたURLを確認する。2026年12月31日に `https://active-browser.pages.dev/` で初回デプロイ成功。baseURLは確定済み。
 
-更新は同じPagesプロジェクトの新規デプロイとして行う。今後必要に応じてGitHub ActionsとWranglerによる自動デプロイを検討する。認証情報はリポジトリに保存しない。
+更新は同じPagesプロジェクトの新規デプロイとして行う。
+
+### 自動デプロイ（GitHub Actions + Wrangler）
+
+自動デプロイは初期状態では無効。設定後、mainブランチのビルド・検証成功時に、本番用成果物だけを既存のPagesプロジェクトへ配備する。PRや下書きプレビューを配備しない。
+
+1. CloudflareでカスタムAPIトークンを作成する。権限は Account / Cloudflare Pages / Edit、対象は使用中の1アカウントのみ。不要な権限を付与しない。
+2. GitHubリポジトリの Settings > Secrets and variables > Actions > Secrets に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を登録する。トークンはチャット・コミット・ログに貼らない。
+3. 同じActions設定の Variables に `CF_AUTO_DEPLOY` を作成し、値を `true` にする。設定するまではビルドとZIP生成のみ。
+4. ActionsのHugo build checkをmainで手動実行し、Deploy to Cloudflare Pagesジョブが成功するか確認する。以後、main更新で自動配備する。
+
+停止は変数を `false` に変更する。必要ならCloudflareのAPIトークンを失効する。手動のDirect Uploadも引き続き利用できる。記事の公開可否は `draft` により作者が管理する。認証情報はリポジトリの本文に保存しない。
 
 OBSOSの配布ファイルはこのサイトへコピーせず、GitHub Releases等へのリンクで扱う。
 
