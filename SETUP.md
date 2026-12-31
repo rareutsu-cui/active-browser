@@ -16,6 +16,8 @@ sudo docker image inspect ghcr.io/gohugoio/hugo:v0.154.5 --format '{{.Id}}'
 bash scripts/preview.sh
 ```
 
+プレビューURLは http://127.0.0.1:1314/ 。既存のHugoサイトの1313番とは分離する。
+
 ビルド確認（下書き除外、通信なし）：
 
 ```bash
@@ -24,7 +26,9 @@ bash scripts/build.sh
 
 ## Cloudflare Pages
 
-GitHub の `rareutsu-cui/active-browser` を接続する。
+GitHub の `rareutsu-cui/active-browser` を接続する。Cloudflare PagesのGit連携はSHA-1形式のリポジトリに限られるため、事前に `git rev-parse --show-object-format` で確認する。SHA-256の場合はDirect Upload等の方式を検討する。
+
+初回公開の目標は2027年1月1日。作者確認まで記事の `draft: true` を維持する。
 
 | 設定 | 値 |
 |---|---|
