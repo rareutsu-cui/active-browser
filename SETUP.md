@@ -34,7 +34,7 @@ bash scripts/build.sh
 2. 該当実行のArtifactsから `active-browser-public` を取得する（下書きは含まない）。
 3. CloudflareのWorkers & PagesでPagesのDirect Uploadを選ぶ。
 4. プロジェクト名を `active-browser` として、ZIPまたは展開した成果物をアップロードする。
-5. 発行されたURLを確認する。暫定のbaseURLは `https://active-browser.pages.dev/`。異なる場合は設定を修正して再ビルドする。
+5. 発行されたURLを確認する。2026年12月31日に `https://active-browser.pages.dev/` で初回デプロイ成功。baseURLは確定済み。
 
 更新は同じPagesプロジェクトの新規デプロイとして行う。今後必要に応じてGitHub ActionsとWranglerによる自動デプロイを検討する。認証情報はリポジトリに保存しない。
 

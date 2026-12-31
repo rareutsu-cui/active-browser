@@ -7,7 +7,7 @@
 - 記事：Markdown / Hugo v0.154.5
 - 検証：既存の Hugo Docker イメージ
 - 履歴：GitHub
-- 公開：Cloudflare Pages（接続準備中）
+- 公開：[Cloudflare Pages](https://active-browser.pages.dev/)（Direct Upload、記事初回公開予定：2027-01-01）
 
 ## 管理資料
 - [Admin.md](Admin.md) — 運営方針
