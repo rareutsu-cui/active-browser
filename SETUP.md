@@ -24,23 +24,22 @@ bash scripts/preview.sh
 bash scripts/build.sh
 ```
 
-## Cloudflare Pages
+## Cloudflare Pages — Direct Upload
 
-GitHub の `rareutsu-cui/active-browser` を接続する。Cloudflare PagesのGit連携はSHA-1形式のリポジトリに限られるため、事前に `git rev-parse --show-object-format` で確認する。SHA-256の場合はDirect Upload等の方式を検討する。
+このリポジトリはSHA-256形式であるため、Cloudflare PagesのGit連携ではなくDirect Uploadを利用する。GitHubの履歴やリポジトリは変更しない。
 
 初回公開の目標は2027年1月1日。作者確認まで記事の `draft: true` を維持する。
 
-| 設定 | 値 |
-|---|---|
-| Production branch | main |
-| Framework preset | Hugo |
-| Build command | `hugo --minify -b "$CF_PAGES_URL"` |
-| Build output directory | public |
-| Root directory | リポジトリ直下 |
-| Environment variable | HUGO_VERSION=0.154.5 |
+1. GitHub ActionsのHugo build checkが合格したことを確認する。
+2. 該当実行のArtifactsから `active-browser-public` を取得する（下書きは含まない）。
+3. CloudflareのWorkers & PagesでPagesのDirect Uploadを選ぶ。
+4. プロジェクト名を `active-browser` として、ZIPまたは展開した成果物をアップロードする。
+5. 発行されたURLを確認する。暫定のbaseURLは `https://active-browser.pages.dev/`。異なる場合は設定を修正して再ビルドする。
 
-本番URL確定後に hugo.toml の baseURL を更新する。プレビュー環境にも同じ Hugo バージョンを設定する。
+更新は同じPagesプロジェクトの新規デプロイとして行う。今後必要に応じてGitHub ActionsとWranglerによる自動デプロイを検討する。認証情報はリポジトリに保存しない。
 
 OBSOSの配布ファイルはこのサイトへコピーせず、GitHub Releases等へのリンクで扱う。
 
-参考: https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/
+参考：
+- https://developers.cloudflare.com/pages/get-started/direct-upload/
+- https://developers.cloudflare.com/pages/platform/known-issues/

@@ -36,3 +36,10 @@ jobs:
           test -s "$history"
           grep -q '114.06 %' "$history"
           grep -q 'width: 95.050%' "$history"
+      - name: Upload production site for Cloudflare Pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: active-browser-public
+          path: public/
+          if-no-files-found: error
+          retention-days: 7
